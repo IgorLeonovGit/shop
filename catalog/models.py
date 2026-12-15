@@ -29,7 +29,6 @@ class Product(models.Model):
     )
     create_at = models.DateField(verbose_name="Дата создания")
     updated_at = models.DateField(verbose_name="Дата последнего изменения")
-    manufactured_at = models.DateField(verbose_name='Дата производства продукта', null=True, blank=True)
 
     def __str__(self):
         return f"{self.name}"
