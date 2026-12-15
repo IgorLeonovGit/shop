@@ -1,9 +1,19 @@
 from django.shortcuts import render
+from catalog.models import Product
 
 
 
 def home(request):
-    return render(request, 'home.html')
+    products = Product.objects.order_by("-id")[:5]
+
+    for product in products:
+        print(product)
+
+    context = {
+        "products": products
+    }
+
+    return render(request, "home.html", context)
 
 def contacts(request):
     if request.method == 'POST':
