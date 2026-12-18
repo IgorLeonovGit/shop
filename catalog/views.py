@@ -3,10 +3,9 @@ from catalog.models import Product, Contact
 
 
 def home(request):
-    products = Product.objects.order_by("-id")[:5]
+    products = Product.objects.all()
 
-    for product in products:
-        print(product)
+
 
     context = {
         "products": products
@@ -25,8 +24,8 @@ def contacts(request):
 
 
 def products_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
+    products = get_object_or_404(Product, pk=pk)
     context = {
-        "product": product
+        "products": products
     }
     return render(request, "products_detail.html", context)

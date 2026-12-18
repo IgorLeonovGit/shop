@@ -9,7 +9,7 @@ class Product(models.Model):
         verbose_name="Описание предмета", help_text="Опишите предмет"
     )
     image = models.ImageField(
-        upload_to="media/",
+        upload_to="products/photo/",
         blank=True,
         null=True,
         verbose_name="Изображение",
