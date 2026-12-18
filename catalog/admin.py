@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from catalog.models import Product, Category
+from catalog.models import Product, Category, Contact
 
 
 @admin.register(Category)
@@ -13,3 +13,8 @@ class ProductAdmin(admin.ModelAdmin):
     list_display = ('id','name', 'price', 'category',)
     search_fields = ('name',)
     list_filter = ('category',)
+
+@admin.register(Contact)
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ('id','city', 'phone','email',)
+    search_fields = ('name',)

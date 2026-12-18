@@ -1,6 +1,5 @@
 from django.shortcuts import render
-from catalog.models import Product
-
+from catalog.models import Product, Contact
 
 
 def home(request):
@@ -16,9 +15,10 @@ def home(request):
     return render(request, "home.html", context)
 
 def contacts(request):
-    if request.method == 'POST':
-        name = request.POST.get('name')
-        phone = request.POST.get('phone')
-        message = request.POST.get('message')
-        print(f'You have new message from {name}({phone}): {message}')
-    return render(request, 'contacts.html')
+    contact = Contact.objects.first()
+
+    context = {
+        "contact": contact
+    }
+
+    return render(request, "contacts.html", context)

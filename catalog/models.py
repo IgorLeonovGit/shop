@@ -52,3 +52,16 @@ class Category(models.Model):
     class Meta:
         verbose_name = "Категория"
         verbose_name_plural = "Категории"
+
+
+class Contact(models.Model):
+    city = models.CharField(max_length=100, verbose_name="Город")
+    phone = models.CharField(max_length=30, verbose_name="Телефон")
+    email = models.EmailField(verbose_name="Email")
+
+    def __str__(self):
+        return f"{self.city}"
+
+    class Meta:
+        verbose_name = "Контакт"
+        verbose_name_plural = "Контакты"
