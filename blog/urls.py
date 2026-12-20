@@ -1,27 +1,20 @@
 from django.urls import path
 
-from catalog.apps import CatalogConfig
-from catalog.views import (
-    ProductsListView,
-    ProductsDetailView,
-    ProductCreateView,
-    ProductUpdateView,
-    ProductDeleteView,
-    ContactTemplateView,
-)
+from blog.views import PostListView, PostDetailView, PostUpdateView, PostDeleteView, PostCreateView
+from blog.apps import BlogConfig
 
-app_name = CatalogConfig.name
+
+app_name = BlogConfig.name
 
 
 urlpatterns = [
-    path("", ProductsListView.as_view(), name="product_list"),
-    path("contacts/", ContactTemplateView.as_view(), name="contacts"),
-    path("products/<int:pk>/", ProductsDetailView.as_view(), name="product_detail"),
+    path("", PostListView.as_view(), name="post_list"),
+    path("posts/<int:pk>/", PostDetailView.as_view(), name="post_detail"),
     path(
-        "products/<int:pk>/update", ProductUpdateView.as_view(), name="product_update"
+        "posts/<int:pk>/update", PostUpdateView.as_view(), name="post_update"
     ),
     path(
-        "products/<int:pk>/delete", ProductDeleteView.as_view(), name="product_delete"
+        "posts/<int:pk>/delete", PostDeleteView.as_view(), name="post_delete"
     ),
-    path("products/create/", ProductCreateView.as_view(), name="product_create"),
+    path("posts/create/", PostCreateView.as_view(), name="post_create"),
 ]
