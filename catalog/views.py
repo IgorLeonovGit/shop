@@ -1,31 +1,40 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
+
 from catalog.models import Product, Contact
 
 
-def home(request):
-    products = Product.objects.all()
+class ProductsListView(ListView):
+    model = Product
 
 
+class ContactTemplateView(TemplateView):
+    template_name = 'catalog/contacts.html'
 
-    context = {
-        "products": products
-    }
-
-    return render(request, "home.html", context)
-
-def contacts(request):
-    contact = Contact.objects.first()
-
-    context = {
-        "contact": contact
-    }
-
-    return render(request, "contacts.html", context)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["contact"] = Contact.objects.first()
+        return context
 
 
-def products_detail(request, pk):
-    products = get_object_or_404(Product, pk=pk)
-    context = {
-        "products": products
-    }
-    return render(request, "products_detail.html", context)
+class ProductsDetailView(DetailView):
+    model = Product
+
+
+class ProductCreateView(CreateView):
+    model = Product
+    fields = '__all__'
+    success_url = reverse_lazy('catalog:product_list')
+
+
+class ProductUpdateView(UpdateView):
+    model = Product
+    fields = '__all__'
+    success_url = reverse_lazy('catalog:product_list')
+
+
+class ProductDeleteView(DeleteView):
+    model = Product
+    success_url = reverse_lazy('catalog:product_list')

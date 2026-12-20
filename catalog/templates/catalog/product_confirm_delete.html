@@ -1,0 +1,30 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="col-6">
+                <div class="card">
+                    <div class="h-3 card-header">
+                        <h2>
+                            Вы действительно хотите удалить товар "{{ object.name }}"?
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn btn-danger">
+                                Удалить
+                            </button>
+                            <a class="btn btn-primary" href="{% url 'catalog:product_list' %}">
+                                Назад
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
